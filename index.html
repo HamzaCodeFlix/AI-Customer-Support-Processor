@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Support Engine — Demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-mesh">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2a10 10 0 1 0 10 10H12V2z"/><path d="M12 2a10 10 0 0 1 10 10"/><path d="M12 12 2.5 7.5"/><circle cx="12" cy="12" r="3"/>
+        </svg>
+      </div>
+      <div>
+        <h1>AI Support Engine</h1>
+        <span class="badge-live">● Live Demo</span>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="stat-val" id="procCount">0</span><span class="stat-label">Processed</span></div>
+      <div class="stat"><span class="stat-val" id="avgTime">0ms</span><span class="stat-label">Avg Time</span></div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="col col-input">
+      <div class="card">
+        <div class="card-head"><span class="card-num">01</span><h2>Customer Message</h2></div>
+        <div class="card-body">
+          <div class="input-wrap">
+            <textarea id="msgInput" placeholder="Paste or type a customer message here, then click Process..."></textarea>
+            <div class="input-actions">
+              <button class="btn btn-ghost" id="btnClear">Clear</button>
+              <button class="btn btn-primary" id="btnProcess">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                Process Message
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-flat">
+        <div class="card-head"><span class="card-num">02</span><h2>Quick Test Samples</h2></div>
+        <div class="card-body">
+          <div class="samples">
+            <button class="sample" data-msg="I am extremely angry! My order arrived completely broken and no one is helping me. This is unacceptable service!">
+              <span class="sample-emoji">😠</span><div class="sample-text"><strong>Complaint</strong><small>Broken product + anger</small></div>
+            </button>
+            <button class="sample" data-msg="Hi, I would like to return my purchase from last week. The item doesn't fit me properly. Can I get a full refund?">
+              <span class="sample-emoji">↩️</span><div class="sample-text"><strong>Refund / Return</strong><small>Return request + sizing issue</small></div>
+            </button>
+            <button class="sample" data-msg="Do you have the wireless headphones in blue color? Also, what is the warranty period and do you offer student discounts?">
+              <span class="sample-emoji">🛒</span><div class="sample-text"><strong>Sales Inquiry</strong><small>Stock + pricing questions</small></div>
+            </button>
+            <button class="sample" data-msg="Where is my package? It was supposed to arrive yesterday but I haven't received anything yet. The tracking hasn't updated in 2 days.">
+              <span class="sample-emoji">📦</span><div class="sample-text"><strong>Delivery Question</strong><small>Missing package + tracking</small></div>
+            </button>
+            <button class="sample" data-msg="I can't log into my account. It keeps saying password incorrect but I know it's right. I tried resetting but didn't get the email. Please help urgently.">
+              <span class="sample-emoji">🔐</span><div class="sample-text"><strong>Account / Technical</strong><small>Login failure + reset issue</small></div>
+            </button>
+            <button class="sample" data-msg="Thank you so much for the excellent service! I love my new product and the delivery was super fast. Will definitely recommend to friends!">
+              <span class="sample-emoji">😊</span><div class="sample-text"><strong>Positive Feedback</strong><small>Praise + recommendation</small></div>
+            </button>
+            <button class="sample" data-msg="WIN FREE IPHONE!!! Click here now!!! Limited time offer!!! You are the 1000000th visitor!!! Claim prize now!!!">
+              <span class="sample-emoji">🚫</span><div class="sample-text"><strong>Spam</strong><small>Promotional scam content</small></div>
+            </button>
+            <button class="sample" data-msg="Hello, I was wondering what your business hours are during the holiday season? Also, do you have a physical store in downtown?">
+              <span class="sample-emoji">❓</span><div class="sample-text"><strong>General Query</strong><small>Information request</small></div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="col col-output" id="outputCol">
+      <div class="card">
+        <div class="card-head"><span class="card-num">03</span><h2>AI Analysis Results</h2><span class="process-time" id="processTime">—</span></div>
+        <div class="card-body">
+          <div class="result-row">
+            <div class="result-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+              Category Classification
+            </div>
+            <div class="result-pill" id="catPill"><span id="catText">—</span><div class="confidence-bar"><div id="catBar"></div></div><small id="catConf">0%</small></div>
+          </div>
+          <div class="result-row">
+            <div class="result-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+              Sentiment Analysis
+            </div>
+            <div class="result-pill" id="sentPill"><span id="sentText">—</span><div class="confidence-bar"><div id="sentBar"></div></div><small id="sentConf">0%</small></div>
+          </div>
+          <div class="divider"></div>
+          <div class="reply-section">
+            <div class="result-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              Generated Auto-Reply
+            </div>
+            <div class="chat-bubble" id="replyBubble">
+              <div class="typing-indicator" id="typingDots"><span></span><span></span><span></span></div>
+              <p id="replyText"></p>
+            </div>
+            <div class="reply-meta" id="replyMeta"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-flat" id="historyCard" style="display:none;">
+        <div class="card-head"><span class="card-num">04</span><h2>Session History</h2><button class="btn btn-ghost btn-xs" id="btnClearHistory">Clear</button></div>
+        <div class="card-body" style="padding:0;">
+          <table class="history-table">
+            <thead><tr><th>Message</th><th>Category</th><th>Sentiment</th><th>Time</th></tr></thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><p>Client-Side NLP Engine • No API Keys Required • Built for Demo Recording</p></footer>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="overlay-card">
+    <div class="spinner-ring">
+      <div class="ring ring-1"></div><div class="ring ring-2"></div><div class="ring ring-3"></div>
+      <div class="ring-center">AI</div>
+    </div>
+    <h3>Processing Message</h3>
+    <div class="steps">
+      <div class="step" id="step1"><span class="dot"></span>Tokenizing input</div>
+      <div class="step" id="step2"><span class="dot"></span>Classifying intent</div>
+      <div class="step" id="step3"><span class="dot"></span>Analyzing sentiment</div>
+      <div class="step" id="step4"><span class="dot"></span>Generating reply</div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
